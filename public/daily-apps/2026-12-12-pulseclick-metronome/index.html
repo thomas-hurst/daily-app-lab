@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>PulseClick Metronome</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="app" aria-label="PulseClick Metronome">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Offline practice tool</p>
+          <h1>PulseClick Metronome</h1>
+        </div>
+        <p class="subtitle">Clean beat keeping with accents, tap tempo, and direct control.</p>
+      </header>
+
+      <section class="status-card panel" aria-label="Playback status">
+        <div class="status-row">
+          <div>
+            <p class="label">Playback</p>
+            <p class="status" data-testid="playback-status" role="status" aria-live="polite">Stopped • 120 BPM</p>
+          </div>
+          <div class="beat-readout" aria-live="polite">
+            <span class="label">Measure</span>
+            <strong id="measure-label">1 of 4</strong>
+          </div>
+        </div>
+        <div class="meter" aria-label="Current measure progress">
+          <ol class="beat-dots" id="beat-dots" aria-hidden="true"></ol>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="transport panel" aria-label="Tempo controls">
+        <div class="tempo-display">
+          <label class="label" for="tempo-input">Tempo</label>
+          <div class="tempo-wrap">
+            <input
+              id="tempo-input"
+              data-testid="tempo-input"
+              name="tempo"
+              type="number"
+              min="30"
+              max="300"
+              step="1"
+              inputmode="numeric"
+              autocomplete="off"
+              aria-label="Tempo in beats per minute"
+            >
+            <span class="tempo-unit">BPM</span>
+          </div>
+        </div>
+
+        <div class="transport-actions">
+          <button type="button" class="primary" data-testid="start-button" id="start-button">Start</button>
+          <button type="button" class="secondary" id="tap-button">Tap tempo</button>
+        </div>
+      </section>
+
+      <section class="controls panel" aria-label="Metronome settings">
+        <div class="field">
+          <label class="label" for="time-signature">Time signature</label>
+          <select id="time-signature" data-testid="time-signature">
+            <option value="2/4">2/4</option>
+            <option value="3/4">3/4</option>
+            <option value="4/4" selected>4/4</option>
+            <option value="5/4">5/4</option>
+            <option value="6/8">6/8</option>
+            <option value="7/8">7/8</option>
+            <option value="9/8">9/8</option>
+            <option value="12/8">12/8</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="subdivisions">Subdivisions</label>
+          <select id="subdivisions" data-testid="subdivisions">
+            <option value="1" selected>Off</option>
+            <option value="2">2 per beat</option>
+            <option value="3">3 per beat</option>
+            <option value="4">4 per beat</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="sound-select">Sound</label>
+          <select id="sound-select" data-testid="sound-select">
+            <option value="click" selected>Click</option>
+            <option value="wood">Wood</option>
+            <option value="soft">Soft</option>
+          </select>
+        </div>
+
+        <div class="field slider-field">
+          <div class="field-head">
+            <label class="label" for="accent-strength">Accent strength</label>
+            <output id="accent-output" for="accent-strength">75%</output>
+          </div>
+          <input
+            id="accent-strength"
+            data-testid="accent-strength"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="75"
+            aria-label="Accent strength"
+          >
+        </div>
+
+        <div class="field slider-field">
+          <div class="field-head">
+            <label class="label" for="volume">Level</label>
+            <output id="volume-output" for="volume">70%</output>
+          </div>
+          <input
+            id="volume"
+            data-testid="volume"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="70"
+            aria-label="Output level"
+          >
+        </div>
+      </section>
+
+      <p class="keyboard-hint">Space starts or stops. Arrow keys change tempo. Enter confirms typed tempo.</p>
+    </main>
+  </div>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-12-pulseclick-metronome" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>

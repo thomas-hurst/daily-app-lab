@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c231e">
+<meta name="description" content="Make a film-style contact sheet from up to six photos, privately and offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Contact Strip · Draft & Co</title>
+<link rel="icon" href="./frame.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<main>
+<header class="mast"><a href="../">Daily App Lab</a><span>15 DEC 2026 / STUDIO TOOL</span></header>
+<section class="intro"><div><p class="eyebrow">THE LIGHT TABLE / 01</p><h1>Contact <em>Strip.</em></h1><p>Put a few frames side by side. Keep the whole image, find the order you like, and save one contact sheet.</p></div><div class="badge"><span>●</span> LOCAL BY DESIGN</div></section>
+<div class="workbench">
+<section class="controls" aria-labelledby="controls">
+<h2 id="controls">Set the sheet</h2>
+<label class="pick">Add photos <span aria-hidden="true">+</span><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple></label>
+<p class="help">Up to 6 photos. JPG, PNG, WebP, AVIF or GIF. Photos aren’t uploaded or kept after you close or refresh this page.</p>
+<fieldset><legend>Layout</legend><label>Heading<input id="title" maxlength="46" placeholder="Roll 01"></label><div class="pair"><label>Columns<select id="columns"><option value="1">1 column</option><option value="2" selected>2 columns</option><option value="3">3 columns</option></select></label><label>Paper<select id="paper"><option value="dark">Darkroom</option><option value="light">Warm paper</option></select></label></div></fieldset>
+<ol id="frames" aria-label="Photo order"></ol>
+<button id="save" class="save" type="button" disabled>Download PNG <span aria-hidden="true">↓</span></button>
+<p id="status" class="help" role="status" aria-live="polite"></p>
+</section>
+<section class="preview" aria-labelledby="preview"><h2 id="preview">The sheet <span id="count">0 / 6</span></h2><div class="stage" id="stage"><div id="empty"><div class="empty-mark" aria-hidden="true"></div><p>Nothing on the light table yet.</p><small>Add your photos to see them together.</small></div><canvas id="sheet" role="img" aria-label="Contact sheet preview" hidden></canvas></div></section>
+</div>
+<footer><a href="https://draftandco.space/">Made by Draft &amp; Co</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-15-contact-strip">Send feedback ↗</a></footer>
+</main>
+</body></html>

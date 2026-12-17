@@ -1,0 +1,161 @@
+[
+  {
+    "date": "2026-12-16",
+    "slug": "2026-12-16-scoreleaf",
+    "name": "Scoreleaf",
+    "tagline": "Changing one wrong note shouldn’t mean replaying the whole melody.",
+    "category": "Music notation",
+    "sourceType": "studio",
+    "sourceAppId": null,
+    "sourceRating": null,
+    "painPointsFixed": [
+      "Hit a wrong key? Select that note on the staff and change its pitch or length without redoing the phrase.",
+      "If a fast passage is hard to hear, slow it down and loop from the note you want to practice.",
+      "Keep a sketch editable in this browser. Take it to another music app as MIDI, or share a WAV or sheet music image."
+    ],
+    "webUrl": "/daily-apps/2026-12-16-scoreleaf/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-16-scoreleaf",
+    "offlineWorker": "sw.js"
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "2026-12-15-contact-strip",
+    "name": "Contact Strip",
+    "tagline": "A square photo grid can cut the edges off portraits and landscapes.",
+    "category": "Photography",
+    "sourceType": "studio",
+    "sourceAppId": null,
+    "sourceRating": null,
+    "painPointsFixed": [
+      "Contact Strip fits the whole photo inside each frame, even when the images have different proportions.",
+      "Change the order of up to six photos without starting the sheet over.",
+      "Make a PNG on your device without uploading your photos. Export before closing the tab because photos are cleared on reload."
+    ],
+    "webUrl": "/daily-apps/2026-12-15-contact-strip/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-15-contact-strip",
+    "offlineWorker": "sw.js"
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "2026-12-14-roomline",
+    "name": "Roomline",
+    "tagline": "A layout can look right on paper and still leave too little room for a door to open.",
+    "category": "Floor planning",
+    "sourceType": "studio",
+    "sourceAppId": null,
+    "sourceRating": null,
+    "painPointsFixed": [
+      "Enter the actual dimensions of the room and furniture, then switch units without remeasuring.",
+      "Place a door on the plan and select nearby furniture to check overlaps and distances to each wall.",
+      "Make a copy before rearranging. Compare layouts in the same browser and save a measured PNG to share."
+    ],
+    "webUrl": "/daily-apps/2026-12-14-roomline/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-14-roomline",
+    "offlineWorker": "sw.js"
+  },
+  {
+    "date": "2026-12-13",
+    "slug": "2026-12-13-bendboard",
+    "name": "Bendboard",
+    "tagline": "Moving a box in a flowchart shouldn’t leave the arrows behind.",
+    "category": "Diagramming",
+    "sourceAppId": "com.bezapps.flowdiademo",
+    "sourceRating": 3.44,
+    "painPointsFixed": [
+      "Right-angle connectors follow the boxes when you rearrange a diagram.",
+      "If a sprawling chart disappears off screen, fit the whole board back into view.",
+      "Undo a mistaken edit. Keep the editable board file for another device or export a clean PNG."
+    ],
+    "webUrl": "/daily-apps/2026-12-13-bendboard/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-13-bendboard"
+  },
+  {
+    "date": "2026-12-12",
+    "slug": "2026-12-12-pulseclick-metronome",
+    "name": "PulseClick Metronome",
+    "tagline": "If the accent is hard to hear, it’s easy to lose the first beat of a bar.",
+    "category": "Metronome",
+    "sourceAppId": "com.eumlab.android.prometronome",
+    "sourceRating": 3.4,
+    "painPointsFixed": [
+      "See the beat indicator and hear the accent together so you can keep your place.",
+      "Skip repeated tempo adjustments by typing a BPM or tapping the rhythm.",
+      "Change the subdivision or time signature without rebuilding the beat."
+    ],
+    "webUrl": "/daily-apps/2026-12-12-pulseclick-metronome/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-12-pulseclick-metronome"
+  },
+  {
+    "date": "2026-12-11",
+    "slug": "2026-12-11-paperkeep",
+    "name": "Paperkeep",
+    "tagline": "Copying a note into a separate to-do list means keeping two versions up to date.",
+    "category": "Notes",
+    "sourceAppId": "com.symcoding.legacy.stickynotes",
+    "sourceRating": 2.77,
+    "painPointsFixed": [
+      "Turn the lines of an existing note into checklist items without retyping.",
+      "Keep your progress in this browser and check off tasks without a connection.",
+      "Export a backup before switching browsers, then import it to recover your notes."
+    ],
+    "webUrl": "/daily-apps/2026-12-11-paperkeep/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-11-paperkeep"
+  },
+  {
+    "date": "2026-12-10",
+    "slug": "2026-12-10-inkwisp-sketchpad",
+    "name": "Inkwisp Sketchpad",
+    "tagline": "One stray stroke or accidental clear can undo a lot of drawing.",
+    "category": "Drawing",
+    "sourceAppId": "com.bytestorm.artflow",
+    "sourceRating": 3.39,
+    "painPointsFixed": [
+      "Undo a stroke or restore the sketch after clearing it by mistake.",
+      "Keep rough lines on one layer and refine another without painting over the original.",
+      "Return to the saved drawing on this device and export it at full resolution."
+    ],
+    "webUrl": "/daily-apps/2026-12-10-inkwisp-sketchpad/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-10-inkwisp-sketchpad"
+  },
+  {
+    "date": "2026-12-09",
+    "slug": "2026-12-09-roundloom",
+    "name": "Roundloom",
+    "tagline": "A missed screen update can throw off the timing of an entire workout.",
+    "category": "Interval timer",
+    "sourceAppId": "com.apprebel.audiolifts",
+    "sourceRating": 2.72,
+    "painPointsFixed": [
+      "The timer checks elapsed time after a delayed update, so the countdown can catch up.",
+      "Distinct tones and a large work or rest label make the switch easier to notice.",
+      "Save different routines in this browser and reopen them at the gym without signing in."
+    ],
+    "webUrl": "/daily-apps/2026-12-09-roundloom/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-09-roundloom"
+  },
+  {
+    "date": "2026-12-08",
+    "slug": "2026-12-08-stillgrain-mixer",
+    "name": "Stillgrain Mixer",
+    "tagline": "A sudden cutoff can break the quiet just as you’re falling asleep.",
+    "category": "Audio utility",
+    "sourceAppId": "net.relaxio.relaxio",
+    "sourceRating": 3.04,
+    "painPointsFixed": [
+      "The sleep timer fades the mix down instead of cutting it off abruptly.",
+      "Adjust each noise level separately to soften an overpowering sound.",
+      "Reopen the saved mix in this browser without setting the levels again."
+    ],
+    "webUrl": "/daily-apps/2026-12-08-stillgrain-mixer/",
+    "apkUrl": null,
+    "feedbackUrl": "https://daily-app-factory.netlify.app/feedback/?app=2026-12-08-stillgrain-mixer"
+  }
+]

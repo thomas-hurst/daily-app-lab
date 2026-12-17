@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bendboard · Flowchart editor</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="logo" aria-hidden="true" data-icon="brand"></span><span class="brand">Bendboard</span></h1>
+      <span class="divider"></span>
+      <button id="projects" aria-haspopup="dialog" title="Switch, rename or create boards">
+        <span id="title"></span><i data-icon="expand"></i>
+      </button>
+      <div class="history">
+        <button id="undo" data-testid="undo" title="Undo (Ctrl or ⌘ Z)" aria-label="Undo" data-icon="undo"></button>
+        <button id="redo" data-testid="redo" title="Redo (Ctrl or ⌘ Shift Z)" aria-label="Redo" data-icon="redo"></button>
+      </div>
+      <span id="status" role="status">Saved in this browser</span>
+      <button id="from-text" class="outline" aria-haspopup="dialog">From text</button>
+      <button id="export" class="primary" aria-haspopup="dialog"><i data-icon="download"></i>Export</button>
+    </header>
+    <section class="workspace" aria-label="Diagram editor">
+      <canvas id="board" tabindex="0" aria-label="Diagram canvas. Use Tab to reach the keyboard guide, or press question mark."></canvas>
+      <div class="tools surface" role="group" aria-label="Drawing tools">
+        <button data-mode="select" data-icon="select" aria-label="Select" title="Select (V)" aria-pressed="true"></button>
+        <button data-mode="pan" data-icon="hand" aria-label="Pan" title="Pan (H)" aria-pressed="false"></button>
+        <button data-mode="connect" id="connect" data-testid="connect" data-icon="arrow" aria-label="Connect" title="Connect (C)" aria-pressed="false"></button>
+        <span class="divider"></span>
+        <button data-shape="process" data-testid="add-step" data-icon="process" aria-label="Add step" title="Step (1)"></button>
+        <button data-shape="decision" data-testid="add-decision" data-icon="decision" aria-label="Add decision" title="Decision (2)"></button>
+        <button data-shape="pill" data-testid="add-end" data-icon="pill" aria-label="Add start or end" title="Start or end (3)"></button>
+        <button data-shape="note" data-testid="add-note" data-icon="note" aria-label="Add note" title="Note (4)"></button>
+      </div>
+      <div class="inspector surface" id="inspector" role="group" aria-label="Edit selection" hidden>
+        <input id="label" data-testid="label" type="text" maxlength="96" aria-label="Label" placeholder="Add label">
+        <select id="type" aria-label="Shape">
+          <option value="process">Step</option><option value="decision">Decision</option>
+          <option value="pill">Start / end</option><option value="note">Note</option>
+        </select>
+        <div id="colors" role="group" aria-label="Fill color"></div>
+        <button id="duplicate" data-icon="duplicate" aria-label="Duplicate shape" title="Duplicate (Ctrl or ⌘ D)"></button>
+        <button id="delete" data-testid="delete" data-icon="delete" aria-label="Delete selection" title="Delete"></button>
+      </div>
+      <div id="board-status" class="surface">
+        <span id="shape-count" data-testid="shape-count"></span><span aria-hidden="true">·</span>
+        <span id="edge-count" data-testid="edge-count"></span>
+      </div>
+      <div class="view surface">
+        <button data-icon="minus" data-testid="zoom-out" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)"></button>
+        <button id="zoom" title="Reset to 100%" aria-label="Reset zoom"></button>
+        <button data-icon="plus" data-testid="zoom-in" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"></button>
+        <span class="divider"></span>
+        <button id="fit" data-testid="fit" data-icon="fit" aria-label="Fit diagram" title="Fit diagram (F)"></button>
+        <button id="help" aria-label="Keyboard and touch guide" aria-haspopup="dialog" title="Help (?)">?</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <p id="empty" hidden>Choose a shape to start your board.</p>
+      <div id="spoken" class="sr" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="heading"><h2 id="library-title">Boards</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+    <div class="row"><button id="new-board" class="primary"><i data-icon="plus"></i>New board</button><button id="text-board" class="outline">From text</button><button id="open-file" class="outline">Import JSON</button></div>
+    <input id="import" type="file" accept="application/json,.json" hidden>
+    <p id="import-error" role="alert" hidden></p>
+    <label for="board-name">Current board</label>
+    <div class="row"><input id="board-name" maxlength="72" autocomplete="off"><button id="rename" class="outline">Rename</button></div>
+    <div id="board-list"></div>
+    <div class="row"><button id="copy-board" class="outline">Duplicate board</button><button id="remove-board" class="danger">Delete board</button></div>
+    <p class="muted">Saved in this browser. Export a board file to move your work or keep a backup.</p>
+  </dialog>
+  <dialog id="outline" aria-labelledby="outline-title">
+    <div class="heading"><h2 id="outline-title">Diagram from text</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+    <p>Write one step per line, or use arrows to connect steps. Repeat a name to branch or loop back.</p>
+    <label for="outline-text">Steps and connections</label>
+    <textarea id="outline-text" rows="6" placeholder="Receive request&#10;Review details&#10;Send reply"></textarea>
+    <div class="row"><button id="example" class="outline">Try an example</button><span id="preview" role="status"></span></div>
+    <details>
+      <summary>Plan with ChatGPT</summary>
+      <p>Copy this prompt into ChatGPT, describe your process there, then paste the reply above.</p>
+      <textarea id="prompt" rows="4" readonly aria-label="ChatGPT prompt">Map my process as a flowchart. Return only plain text, one connection per line, using this format: Source -> Destination | optional label. Reuse exact names when linking the same step. Keep steps short, and end decisions with a question mark. My process is:</textarea>
+      <div class="row"><button id="copy-prompt" class="outline">Copy prompt</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div>
+      <p id="copy-state" role="status" hidden></p>
+    </details>
+    <button id="make-board" class="primary" disabled>Create new board</button>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="export-title">
+    <div class="heading"><h2 id="export-title">Export board</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+    <button class="choice" id="download-png"><strong>PNG image</strong><span>Share the entire diagram on a white background.</span></button>
+    <button class="choice" id="download-json"><strong>Editable board · JSON</strong><span>Save a copy you can import back into Bendboard.</span></button>
+  </dialog>
+  <dialog id="guide" aria-labelledby="help-title">
+    <div class="heading"><h2 id="help-title">Using Bendboard</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+    <p>Select a shape, then add the next one to link them. Tap an arrow to label or delete it.</p>
+    <p>Drag a shape to move it. Drag empty space to pan. Pinch or scroll to zoom.</p>
+    <dl>
+      <dt>V · H · C</dt><dd>Select, pan, connect</dd>
+      <dt>1 · 2 · 3 · 4</dt><dd>Step, decision, start/end, note</dd>
+      <dt>Tab on canvas</dt><dd>Cycle shapes and arrows</dd>
+      <dt>Enter</dt><dd>Edit selected label</dd>
+      <dt>Arrow keys</dt><dd>Move a shape</dd>
+      <dt>F · + · −</dt><dd>Fit, zoom in or out</dd>
+      <dt>Esc</dt><dd>Deselect or cancel</dd>
+    </dl>
+    <p class="muted">Pick the board name at the top to create, duplicate or import boards.</p>
+  </dialog>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-13-bendboard" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+:root{--bg:#f2f4f7;--ink:#152d46;--line:#d2dce5;--accent:#254eaa;--soft:#536780;--paper:#fff}
+.spec{padding:16px 0;gap:16px;justify-content:flex-start}
+.spec label:not(.row){display:flex;gap:8px;align-items:center}
+.spec input[type=number]{width:87px}
+.spec select{width:95px}
+.spec input,.spec select{margin:0}
+.area{display:flex;gap:10px;align-items:center;font-size:13px}
+#count{color:var(--soft)}
+.toggles{margin-left:auto;gap:20px}
+.studio{display:grid;grid-template-columns:205px minmax(0,1fr) 250px;gap:14px}
+.stock,.edit{padding:16px}
+#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+#catalog button{display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;height:73px;gap:4px;padding:4px;background:#f9fafb}
+#catalog button:hover{background:#eff5ff}
+#catalog canvas{width:58px;height:40px}
+.plan{display:flex;flex-direction:column;overflow:hidden;background:#fdfcf9}
+.top,.bottom{padding:11px 15px;gap:6px;background:white}
+.top{border-bottom:1px solid var(--line)}
+.bottom{border-top:1px solid var(--line)}
+.top .row{gap:5px}
+.top button,.bottom button{min-height:34px;padding:6px 10px}
+#viewport{height:clamp(470px,62vh,780px);min-height:0;flex:1 1 auto;position:relative;overflow:auto;overscroll-behavior:contain;background-image:radial-gradient(#c3ccd5 .65px,transparent .85px);background-size:14px 14px}
+#floor{display:block;outline-offset:-3px}
+#pieces{margin:14px 0}
+#details{display:grid;gap:13px}
+#paint button{min-height:28px;width:28px;border-radius:50%;padding:0;border:1px solid #253b4626}
+#paint .chosen{outline:2px solid var(--accent);outline-offset:2px}
+.measure{padding-top:13px;border-top:1px solid var(--line)}
+.measure .pair{font-size:13px;gap:5px;margin-top:8px;font-variant-numeric:tabular-nums}
+#report{padding-top:12px;color:#974718;overflow-wrap:anywhere}
+.edit button{font-size:13px;padding:7px 5px}
+@media(max-width:1100px){
+.studio{grid-template-columns:minmax(0,1fr) 237px}.stock{grid-column:1/-1;order:3}.spec{flex-wrap:wrap;gap:10px}
+#catalog{display:flex;overflow:auto;padding:2px 0 7px}#catalog button{min-width:82px}
+.spec label:not(.row){display:block}.spec input,.spec select{margin-top:3px}
+}
+@media(max-width:760px){
+.studio{display:flex;flex-direction:column;gap:10px}.plan{order:1}.stock{order:2}.edit{order:3}
+#viewport{flex:none;height:clamp(300px,44dvh,510px)}
+.stock,.edit{padding:13px}.stock{padding-bottom:5px}
+#catalog{margin-top:7px}
+.spec{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0 13px}
+.spec>.row:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:7px}
+.spec input[type=number],.spec select{width:100%;padding:6px}
+.area{gap:6px}.toggles{gap:11px}.toggles label{gap:4px}
+.bottom,.top{padding:8px 10px}
+.top button,.bottom button{min-height:36px}
+#guide{max-width:62%}
+#paint{max-width:320px;gap:10px}
+#paint button{min-height:34px;width:34px}
+#count{display:none}
+#details{gap:15px}.edit button{font-size:14px}
+}
+#details{grid-template-columns:minmax(0,1fr)}
+#details label,#details .pair{min-width:0}
+#paint{gap:4px}
+#paint button{flex:0 1 28px;min-width:0}
+#guide{overflow-wrap:anywhere}
+@media(max-width:760px){
+  #paint button{flex-basis:34px}
+  #paint{max-width:100%;width:305px}
+  .spec>.row:first-child label{min-width:0}
+}

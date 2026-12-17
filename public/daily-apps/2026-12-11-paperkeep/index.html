@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperkeep · Notes and checklists</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><i aria-hidden="true"></i>Paperkeep</h1>
+      <button id="files" type="button">Backups</button>
+    </header>
+    <section class="paper butter" id="composer" aria-label="Write a note">
+      <textarea id="body" data-testid="note-body" aria-label="Note text" rows="4" placeholder="Jot something down…"></textarea>
+      <div class="tools">
+        <div class="colors" aria-label="Paper color" role="group">
+          <button class="butter" aria-label="Butter yellow" aria-pressed="true"></button>
+          <button class="peach" aria-label="Peach" aria-pressed="false"></button>
+          <button class="mint" aria-label="Mint" aria-pressed="false"></button>
+          <button class="sky" aria-label="Sky blue" aria-pressed="false"></button>
+        </div>
+        <label class="check"><input id="list" type="checkbox">Checklist</label>
+        <div class="save">
+          <button id="cancel" hidden>Cancel</button>
+          <button id="add" class="primary" data-testid="save-note">+ Add note</button>
+        </div>
+      </div>
+    </section>
+    <p role="status" id="notice"></p>
+    <div class="board-head">
+      <h2 id="count" data-testid="board-count">0 notes</h2>
+      <input id="search" type="search" placeholder="Search notes" aria-label="Search notes">
+      <button id="trash" type="button">Trash</button>
+    </div>
+    <section id="board" aria-label="Notes"></section>
+    <p id="empty"></p>
+    <p class="local">Notes stay in this browser. Export a backup before switching devices or clearing site data.</p>
+    <dialog aria-labelledby="backup-title">
+      <section id="backup-panel">
+        <h2 id="backup-title">Backups</h2>
+        <p>Download your whole board, including the trash, as a JSON file. Importing adds missing notes and keeps your current versions.</p>
+        <button id="download" class="primary">Export backup</button>
+        <button id="open">Import file</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+        <button id="close">Close</button>
+      </section>
+      <section id="plan-panel" hidden>
+        <div class="plan-head">
+          <h2 id="plan-title">Plan with ChatGPT</h2>
+          <button id="plan-close" aria-label="Close planner">×</button>
+        </div>
+        <p class="hint">Review this prompt, then copy and paste it into ChatGPT. You choose what to share.</p>
+        <label for="plan-prompt">Your prompt</label>
+        <textarea id="plan-prompt" rows="5" spellcheck="false"></textarea>
+        <div class="plan-tools">
+          <button id="plan-copy">Copy prompt</button>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <label for="plan-reply">Your tasks</label>
+        <p class="hint" id="reply-help">Paste a reply or write your own list, one task per line.</p>
+        <textarea id="plan-reply" rows="3" aria-describedby="reply-help" data-testid="plan-reply" placeholder="Paste or type tasks…"></textarea>
+        <div id="plan-preview" class="paper mint" hidden>
+          <strong id="task-total" aria-live="polite"></strong>
+          <div id="tasks"></div>
+        </div>
+        <div class="plan-save">
+          <button id="plan-add" data-testid="plan-add" class="primary" disabled>Add new checklist</button>
+        </div>
+      </section>
+    </dialog>
+  </main>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-11-paperkeep" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>

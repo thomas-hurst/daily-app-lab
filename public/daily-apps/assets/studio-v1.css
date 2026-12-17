@@ -1,0 +1,62 @@
+@font-face{font-family:Instrument;src:url("./instrument-sans.ttf") format("truetype");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Instrument,Arial,sans-serif}
+main{max-width:1410px;margin:auto;padding:0 clamp(12px,3vw,52px)}
+header,footer,.row,header h1,.controls,.brand,.between{display:flex;align-items:center;gap:10px}
+.between,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line);gap:18px}
+header h1{font-size:27px;line-height:1;letter-spacing:-1.4px;margin:0}
+header h1 img{width:35px}
+header .controls{margin-left:auto;gap:6px}
+header .brand{min-width:0;flex:1;gap:20px}
+footer{flex-wrap:wrap;font-size:13px;padding:18px 0 26px;color:var(--soft)}
+footer a{text-decoration:none;color:inherit}
+footer a:hover{text-decoration:underline}
+#saved{color:var(--soft);font-size:13px;margin-right:10px}
+#project{display:flex;align-items:center;gap:8px;min-width:0;max-width:min(35vw,360px);font-size:16px;border:0;border-left:1px solid var(--line);border-radius:0;padding-left:18px;background:transparent;text-align:left;overflow-wrap:anywhere}
+#project:after{content:"";flex:none;width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg)}
+#project:hover{color:var(--accent)}
+button,input,select{font:inherit;color:inherit;min-width:0;min-height:40px;border-radius:9px;background:var(--paper);border:1px solid var(--line);padding:7px 11px;touch-action:manipulation}
+input,select{width:100%;font-size:16px;font-weight:500}
+button,select,input[type=checkbox],input[type=range]{cursor:pointer}
+button{font-size:14px;line-height:1.2;font-weight:600;transition:background .13s,border-color .13s}
+button:disabled{cursor:default;opacity:.42}
+button:enabled:hover,select:hover{border-color:var(--accent)}
+button:enabled:active{transform:translateY(1px)}
+button.primary,button[aria-pressed=true],button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:enabled:hover{filter:brightness(1.12)}
+button svg{width:18px;height:18px;display:block;margin:auto}
+.icon{padding:8px;width:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2,h3,p{margin:0}
+h2{font-size:18px;letter-spacing:-.55px}
+h3{font-size:15px;letter-spacing:-.2px}
+label,.hint{font-size:13px;color:var(--soft);font-weight:500}
+label input,label select{margin-top:4px;color:var(--ink)}
+input[type=checkbox]{accent-color:var(--accent);min-height:0;margin:0;width:16px;height:16px}
+.pair{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,dialog{border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
+dialog{width:min(94vw,460px);max-height:88dvh;padding:22px;color:inherit;box-shadow:0 18px 80px #151c291f}
+dialog::backdrop{background:#101c285c}
+#list{display:grid;gap:6px;max-height:32dvh;overflow:auto;margin:16px 0}
+#list button{text-align:left;overflow-wrap:anywhere;padding:12px}
+#rename{margin:16px 0 8px}
+#new{width:100%;margin-top:13px}
+.danger{color:#a93628}
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:20;background:#222b32;color:white;padding:11px 19px;border-radius:10px;width:max-content;max-width:90%;box-shadow:0 4px 18px #0002}
+@media(max-width:950px){#saved{display:none}header{gap:8px}header .brand{gap:8px}#project{padding:6px 10px}}
+@media(max-width:700px){
+header{padding:12px 0;flex-wrap:wrap;gap:6px}
+header .brand{display:contents}
+header h1{font-size:23px;gap:6px}
+header h1 img{width:30px}
+header .controls{gap:5px}
+#project{order:3;max-width:100%;padding:5px 1px;border:0;min-height:32px}
+#saved{display:block;order:4;font-size:11px;margin-left:auto;margin-right:0}
+footer{font-size:12px;gap:6px}
+.icon{width:35px;padding:6px}
+button{padding:6px 9px}
+}
+@media(max-width:400px){#saved{display:none}#project{width:100%}header h1{font-size:21px}header .controls{gap:4px}.icon{width:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

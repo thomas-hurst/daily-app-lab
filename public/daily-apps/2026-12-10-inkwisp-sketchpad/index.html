@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkwisp Sketchpad</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="symbol" aria-hidden="true">✳</span>Inkwisp <span>Sketchpad</span></h1>
+      <button id="export"><span aria-hidden="true">↓</span> Save PNG</button>
+    </header>
+    <div class="studio">
+      <aside class="brushes" aria-label="Drawing tools">
+        <section>
+          <h2>Tools</h2>
+          <div id="tools">
+            <button data-tool="pen" aria-pressed="true"><canvas width="144" height="48"></canvas>Pen</button>
+            <button data-tool="brush" aria-pressed="false"><canvas width="144" height="48"></canvas>Brush</button>
+            <button data-tool="marker" aria-pressed="false"><canvas width="144" height="48"></canvas>Marker</button>
+            <button data-tool="eraser" aria-pressed="false"><canvas width="144" height="48"></canvas>Eraser</button>
+          </div>
+        </section>
+        <section class="size">
+          <h2><label for="size">Size</label><output for="size" id="width"></output></h2>
+          <input type="range" id="size" min="2" max="100" step="1" value="9">
+        </section>
+        <section>
+          <h2>Ink</h2>
+          <div id="palette">
+            <label class="custom" title="Choose a custom color">+<input id="color" type="color" aria-label="Custom ink color"></label>
+          </div>
+        </section>
+      </aside>
+      <section class="board" aria-label="Sketch">
+        <div class="actions">
+          <button id="undo" data-testid="undo" title="Ctrl or Command + Z" disabled><b>↶</b> Undo</button>
+          <button id="redo" data-testid="redo" title="Ctrl or Command + Shift + Z" disabled><b>↷</b> Redo</button>
+          <button id="clear" title="Clear strokes from all layers" disabled>Clear</button>
+        </div>
+        <div id="paper">
+          <canvas id="sheet" tabindex="0" data-testid="sheet" width="1440" height="1080" aria-label="Sketch paper" aria-describedby="keys"></canvas>
+          <span id="cursor" hidden></span>
+        </div>
+        <p id="keys">Move with arrow keys. Hold Space to draw.</p>
+        <div class="status">
+          <span id="count" data-testid="count">0 strokes</span>
+          <span id="save" role="status">Draw on the paper to begin</span>
+        </div>
+      </section>
+      <aside class="layers" aria-label="Layer controls">
+        <div class="layer-head">
+          <h2 id="layer-count" data-testid="layer-count">1 layer</h2>
+          <button id="layer-add" data-testid="layer-add" aria-label="Add layer"><span aria-hidden="true">+</span> Add layer</button>
+        </div>
+        <div id="stack" role="group" aria-label="Layers, front to back"></div>
+        <section class="layer-options">
+          <label for="layer-name">Layer name</label>
+          <input id="layer-name" data-testid="layer-name" type="text" maxlength="64" autocomplete="off" spellcheck="false">
+          <label for="layer-opacity">Opacity <output for="layer-opacity" id="opacity-label">100%</output></label>
+          <input id="layer-opacity" data-testid="layer-opacity" type="range" min="0" max="100" value="100">
+          <div class="arrange">
+            <button id="layer-up" data-testid="layer-up" aria-label="Move layer up" title="Move layer up">↑ <span>Up</span></button>
+            <button id="layer-down" data-testid="layer-down" aria-label="Move layer down" title="Move layer down">↓ <span>Down</span></button>
+            <button id="layer-delete" data-testid="layer-delete" aria-label="Delete layer" title="Delete layer">Delete</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear this sketch?</h2>
+    <p id="confirm-description">This clears all layers. You can bring the sketch back with Undo.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Keep sketch</button>
+      <button value="clear">Clear paper</button>
+    </form>
+  </dialog>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-10-inkwisp-sketchpad" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>

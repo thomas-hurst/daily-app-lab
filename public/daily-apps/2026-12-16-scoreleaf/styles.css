@@ -1,0 +1,59 @@
+:root{--bg:#eeefe8;--ink:#1a372f;--line:#ced6cb;--accent:#164c3d;--soft:#536860;--paper:#fffef8}
+main{max-width:1190px}
+header h1{font-family:Georgia,serif;letter-spacing:-1px;font-size:30px;font-weight:500}
+.transport{padding:16px 0;gap:10px;flex-wrap:wrap}
+.playrow{gap:6px}
+#play{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#d0e987;border-color:#bcd572;color:#163b30;min-width:95px;font-size:16px}
+#stop{font-size:17px}
+#clock,#counter,#range{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#clock{margin-left:8px}
+.config label{display:flex;align-items:center;gap:7px}
+.config label>*{margin:0;width:auto}
+#bpm{width:79px}
+.paper{background:#fffdf4;box-shadow:0 3px 0 #e2e5db;overflow:hidden}
+.paperhead,.paperfoot{padding:12px 20px}
+#summary{font-family:Georgia,serif;font-style:italic;font-size:20px}
+#page{overflow-y:auto;max-height:clamp(235px,38vh,500px);scrollbar-width:thin}
+#staff{display:block;cursor:pointer;outline-offset:-3px;touch-action:pan-y}
+.paperfoot{border-top:1px solid #e7e7db}
+.paperfoot button,.paperhead button,.keyhead button,.tip button{min-height:34px;font-size:13px;padding:6px 10px;white-space:nowrap}
+.composer{padding:17px 20px 10px;margin-top:17px}
+.toolbar{flex-wrap:wrap;gap:10px}
+.toolbar .row{gap:5px}
+#lengths button{display:flex;align-items:center;justify-content:center;gap:5px}
+#lengths svg{width:15px;height:24px}
+#erase{color:#a03d27}
+#insert[aria-pressed=true]{background:#b54019;border-color:#b54019}
+.keyhead{padding:14px 0 10px}
+.keyhead strong{font-size:16px;letter-spacing:-.4px}
+.keyhead button{min-width:34px}
+#keys{position:relative;height:clamp(122px,17vh,186px);display:flex;background:#233f36;border:4px solid #233f36;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#keys button{position:relative;flex:1;min-width:0;display:flex;align-items:end;justify-content:center;padding:8px 0 14px;font-size:13px;font-weight:500;border:1px solid #515a51;color:#46554b;background:#fffcf4;border-radius:0 0 6px 6px;box-shadow:inset 0 -6px #e5e3d9,inset 0 8px 10px #6654350c;touch-action:none}
+#keys button.dark{position:absolute;top:0;background:linear-gradient(90deg,#14221f,#263930,#192922);border:1px solid #12231c;box-shadow:inset 0 -6px #0b1814,1px 4px 5px #131f1b45;color:#f7f4e6;transform:translateX(-50%);height:61%;z-index:1;font-size:11px}
+#keys button.lit,#keys button:active{background:#d0e987;color:#173b2b;box-shadow:inset 0 -4px #9bb465}
+#keys button:focus-visible{outline-offset:-4px;outline-color:#e29254}
+.tip{margin-top:8px}.tip button{background:transparent;color:var(--soft);border:0}
+#hear:before{content:"○ ";color:var(--soft)}#hear[aria-pressed=true]:before{content:"● ";color:#457c4c}
+#formats>button{display:flex;width:100%;justify-content:space-between;align-items:center;margin:12px 0;padding:14px;text-align:left}
+#formats small{font-size:13px;color:var(--soft);font-weight:400}
+@media(max-width:940px){.config label{display:block}.config label>*{display:block;margin-top:4px}.toolbar .row{flex:1}.toolbar button{flex:auto}}
+@media(max-width:700px){
+header h1{font-size:24px}
+.transport{padding:10px 0;gap:8px}
+.playrow,.config{width:100%;justify-content:space-between}
+.config{gap:6px}.config label{font-size:12px}.config label:first-child{flex:1}
+.config label>*,#bpm{width:100%;margin-top:2px;padding:5px 6px;min-height:36px}
+.config label:nth-child(2){width:68px}.config label:nth-child(3){width:70px}
+.paperhead,.paperfoot{padding:8px 10px}
+#summary{font-size:17px}#counter{display:none}
+#how{font-size:12px}#page{max-height:245px}
+.composer{margin-top:10px;padding:10px 8px 5px}
+.toolbar{gap:6px}.toolbar .row{flex-basis:100%;gap:4px}
+.toolbar button{padding:5px 6px;font-size:13px}
+#lengths button{gap:1px;padding-inline:3px}#lengths svg{width:12px}
+.keyhead{padding:8px 0}.keyhead .row{gap:5px}.keyhead strong{font-size:14px}
+#keys{height:132px}#keys button{font-size:12px}#keys button.dark{font-size:10px}
+.tip .hint{display:none}.tip{margin:3px 0 0;justify-content:flex-end}
+#duration{font-size:12px}
+}
+@media(max-width:380px){#duration{display:none}#clock{font-size:11px;margin:0}#play{min-width:74px}.keyhead .row{gap:3px}}

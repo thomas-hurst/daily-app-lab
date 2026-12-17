@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Free offline apps for sketching, planning, photography and more, from Draft &amp; Co.">
+    <meta name="theme-color" content="#faf9f5">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="./assets/catalog.css">
+    <script type="module" src="./assets/catalog.mjs"></script>
+    <title>Daily App Lab · App index</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#apps">Skip to apps</a>
+    <header class="mast">
+      <a class="brand" href="./" aria-label="Daily App Lab home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Daily App Lab
+      </a>
+      <a class="nav-link" href="#apps">App index <span aria-hidden="true">↓</span></a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">Everyday apps.<br><em>Better daily.</em></h1>
+          <p>We read three-star reviews on Google Play and the App Store. When the same problem keeps coming up, we build a free alternative that fixes it. Use it online or offline, without ads or an account.</p>
+          <p><a href="https://draftandco.space/">Built by Draft &amp; Co</a></p>
+        </div>
+        <div class="illustration" aria-hidden="true">
+          <div class="instrument dial"><i></i><b></b></div>
+          <div class="instrument swatches"><i></i><i></i><i></i><i></i></div>
+          <div class="instrument ruler"></div>
+        </div>
+      </section>
+      <section class="catalog" id="apps" aria-labelledby="index-heading">
+        <div class="section-heading">
+          <h2 id="index-heading">App index</h2>
+          <span id="count" class="count" aria-live="polite"></span>
+        </div>
+        <div class="offline-tools">
+          <div><strong>Take the Lab offline</strong><p id="offline-status" role="status">Checking this browser’s storage…</p></div>
+          <button type="button" id="save-offline" hidden>Save all offline</button>
+        </div>
+        <div id="entries" aria-busy="true">
+          <p id="loading" role="status">Loading apps…</p>
+        </div>
+        <noscript><p>Enable JavaScript to load the app index.</p></noscript>
+      </section>
+    </main>
+  </body>
+</html>

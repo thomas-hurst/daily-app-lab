@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sketch a melody on a piano keyboard, edit the score and hear it played back.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Scoreleaf · Music notation · Draft &amp; Co</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/studio-v1.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="../assets/studio-v1.js"></script>
+<script defer src="app.js"></script>
+</head><body>
+<main>
+<header>
+<div class="brand"><h1><img src="mark.svg" alt="">Scoreleaf</h1>
+<button id="project" aria-haspopup="dialog" title="Open, rename or create projects"></button></div>
+<span id="saved" role="status"></span>
+<div class="controls">
+<button class="icon" id="undo" aria-label="Undo" title="Undo (Ctrl / ⌘ Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 10L9 16M4 10H15A6 6 0 0 1 15 22H11"/></svg></button>
+<button class="icon" id="redo" aria-label="Redo" title="Redo (Ctrl / ⌘ Shift Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 4L21 10L15 16M20 10H9A6 6 0 0 0 9 22H13"/></svg></button>
+<button class="primary" id="export">Export ↓</button>
+</div></header>
+<section class="transport between" aria-label="Playback">
+<div class="row playrow">
+<button id="play" class="primary"><span aria-hidden="true">▶</span> Play</button>
+<button id="stop" aria-label="Stop and rewind" title="Stop and rewind">■</button>
+<button id="loop" aria-pressed="false">↻ Loop</button>
+<span id="clock">0:00 / 0:00</span>
+</div>
+<div class="row config">
+<label>Sound<select id="tone"><option>Felt piano</option><option>Marimba</option><option>Flute</option></select></label>
+<label>Tempo<input id="bpm" type="number" min="35" max="240" step="1" data-testid="tempo"></label>
+<label>Time<select id="meter"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></label>
+</div>
+</section>
+<section class="paper card">
+<div class="between paperhead"><div class="row"><span id="summary" data-testid="summary"></span><span id="counter"></span></div><button id="fresh">+ New score</button></div>
+<div id="page"><canvas id="staff" tabindex="0" aria-label="Treble staff. Select a note to edit. Use left and right arrows to navigate, up and down to change pitch."></canvas></div>
+<div class="between paperfoot"><p class="hint" id="how">Choose a note on the staff to edit it, or play the keys below to write.</p><button id="append">Go to end →</button></div>
+</section>
+<section class="card composer">
+<div class="between toolbar">
+<div id="lengths" class="row" role="group" aria-label="Note length"></div>
+<div class="row editing">
+<button id="down" aria-label="Lower a semitone">♭ −</button><button id="up" aria-label="Raise a semitone">♯ +</button>
+<button id="insert">Insert</button><button id="rest" data-testid="rest">Rest</button><button id="erase" data-testid="erase">Delete</button>
+</div>
+</div>
+<div class="between keyhead">
+<div class="row"><strong id="mode" data-testid="mode"></strong><span class="hint" id="duration"></span></div>
+<div class="row"><button id="prev" aria-label="Previous octave">−</button><span id="range"></span><button id="next" aria-label="Next octave">+</button></div>
+</div>
+<div id="keys" role="group" aria-label="Piano keyboard"></div>
+<div class="between tip"><span class="hint">Play with A S D F G H J K · W E T Y U for sharps</span><button id="hear" aria-pressed="true">Key sound</button></div>
+</section>
+<dialog id="formats" aria-labelledby="formatTitle">
+<div class="between"><h2 id="formatTitle">Export score</h2><button class="icon" id="dismiss" aria-label="Close export">✕</button></div>
+<button id="midi">MIDI <small>Edit notes in a music app</small></button>
+<button id="wav">WAV <small>Listen to the full performance</small></button>
+<button id="sheet">Sheet music <small>Save the score as a PNG</small></button>
+<p class="hint" id="exportStatus" role="status">These files stay on your device.</p>
+</dialog>
+<footer><a href="../">← Daily App Lab</a><a href="https://draftandco.space/">Made by Draft &amp; Co</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-16-scoreleaf">Feedback ↗</a></footer>
+</main>
+<dialog id="book" aria-labelledby="booktitle"><div class="between"><h2 id="booktitle">My scores</h2><button class="icon" id="close" aria-label="Close">✕</button></div>
+<p class="hint">Saved in this browser on this device.</p>
+<button id="new" class="primary"></button><div id="list"></div>
+<form id="rename" class="row"><input aria-label="Project name" id="name" required maxlength="45"><button>Rename</button></form>
+<div class="between"><button id="duplicate">Make a copy</button><button id="example">Add example</button><button class="danger" id="removeProject">Delete</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

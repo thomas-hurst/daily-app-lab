@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASXLf/0ly3/9Jct//SXLf/0ly3/9Jct//AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEly3/9Jct//SXLf/0ly3/9Jct//SXLf/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJct//SXLf/0ly3/9Jct//SXLf/0ly3/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAASSFI/0khSP9JIUj/SSFI/0khSP9JIUj/AAAAAAAAAABJIUj/SSFI/0khSP9JIUj/SSFI/0khSP8AAAAAAAAAAEkhSP9JIUj/SSFI/0khSP9JIUj/SSFI/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f2eb">
+  <title>Roundloom · Interval timer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Roundloom</h1>
+      <button id="sound" aria-pressed="true"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sound-name">Sound on</span></button>
+    </header>
+    <div class="layout">
+      <section class="clock" aria-label="Interval timer">
+        <div class="clock-top"><span id="round">Round 1 of 6</span><span id="left">04:20 left</span></div>
+        <div class="dial">
+          <div class="face">
+            <div role="status" data-testid="phase" id="phase">Ready</div>
+            <div id="time" role="timer">00:30</div>
+            <div id="next">Next · Work</div>
+          </div>
+        </div>
+        <div class="transport">
+          <button data-testid="start" id="start"><span class="play" aria-hidden="true"></span><span id="action">Start</span></button>
+          <button id="reset">Reset</button>
+        </div>
+      </section>
+      <div class="panel">
+        <div class="heading"><h2>Intervals</h2><span id="total">04:20 total</span></div>
+        <fieldset id="editor" aria-label="Edit intervals">
+          <div class="row">
+            <label for="work">Work <span>seconds</span></label>
+            <div class="stepper">
+              <button aria-label="Decrease work">−</button>
+              <input id="work" data-testid="work" type="number" min="1" max="3600" value="30" inputmode="numeric">
+              <button aria-label="Increase work">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <label for="rest">Rest <span>seconds</span></label>
+            <div class="stepper">
+              <button aria-label="Decrease rest">−</button>
+              <input id="rest" type="number" min="0" max="3600" value="10" inputmode="numeric">
+              <button aria-label="Increase rest">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <label for="rounds">Rounds</label>
+            <div class="stepper">
+              <button aria-label="Decrease rounds">−</button>
+              <input id="rounds" data-testid="rounds" type="number" min="1" max="99" value="6" inputmode="numeric">
+              <button aria-label="Increase rounds">+</button>
+            </div>
+          </div>
+          <p id="hint">Rest only between rounds.</p>
+          <details id="routines">
+            <summary>Saved routines <span id="count">0</span></summary>
+            <form id="save">
+              <input id="name" maxlength="36" aria-label="Routine name" placeholder="Routine name" required>
+              <button>Save</button>
+            </form>
+            <ul id="saved"></ul>
+          </details>
+        </fieldset>
+        <p id="notice" role="status"></p>
+      </div>
+    </div>
+  </main>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-09-roundloom" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>

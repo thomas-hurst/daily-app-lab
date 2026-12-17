@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Stillgrain Mixer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-row"><span class="grain-mark" aria-hidden="true"></span><h1>Stillgrain Mixer</h1></div>
+      <p>Blend three colors of noise. Your mix stays on this device.</p>
+    </header>
+    <section class="console" aria-label="Noise mixer">
+      <div class="monitor">
+        <div class="transport">
+          <span class="status"><i aria-hidden="true"></i><span role="status" data-testid="playback-status">Paused</span></span>
+          <button class="play" data-testid="playback" type="button"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play mix</span></button>
+        </div>
+        <div class="scope" aria-hidden="true">
+          <canvas id="signal" width="640" height="140"></canvas>
+        </div>
+      </div>
+      <div class="channels" aria-label="Channel levels">
+        <div class="channel white">
+          <div class="channel-head"><label for="white">White</label><output for="white" id="white-level">22%</output></div>
+          <p>Bright, airy hiss</p>
+          <input type="range" id="white" min="0" max="100" value="22" aria-label="White noise level">
+        </div>
+        <div class="channel pink">
+          <div class="channel-head"><label for="pink">Pink</label><output for="pink" id="pink-level">40%</output></div>
+          <p>Soft, even rustle</p>
+          <input type="range" id="pink" min="0" max="100" value="40" aria-label="Pink noise level">
+        </div>
+        <div class="channel brown">
+          <div class="channel-head"><label for="brown">Brown</label><output for="brown" id="brown-level">18%</output></div>
+          <p>Low, rolling rumble</p>
+          <input type="range" id="brown" min="0" max="100" value="18" aria-label="Brown noise level">
+        </div>
+      </div>
+      <div class="timer-row">
+        <div><label for="timer">Sleep timer</label><p id="timer-help">Choose when the mix fades out.</p></div>
+        <select id="timer" aria-describedby="timer-help">
+          <option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option>
+        </select>
+      </div>
+    </section>
+    <p id="problem" role="alert" hidden></p>
+    <noscript>Enable JavaScript to mix and play noise.</noscript>
+  </main>
+<footer class="daily-lab-footer" aria-label="Daily Lab"><a id="lab-home" href="/daily-apps/">← Back to Daily Lab</a><a href="https://daily-app-factory.netlify.app/feedback/?app=2026-12-08-stillgrain-mixer" target="_blank" rel="noopener noreferrer">Send Feedback</a></footer>
+<script src="./register.js" defer></script>
+</body>
+</html>
